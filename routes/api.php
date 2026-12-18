@@ -18,13 +18,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get('vendas','App\Http\Controllers\API\vendasController@index')
-;
-Route::get('vendas/{vendas}','App\Http\Controllers\API\vendasController@show')
-;
-Route::post('vendas','App\Http\Controllers\API\vendasController@store')
-;
-Route::delete('vendas/{vendas}','App\Http\Controllers\API\vendasController@destroy')
-;
-Route::put('vendas/{vendas}','App\Http\Controllers\API\vendasController@update')
-;
+Route::get('vendas', 'App\Http\Controllers\API\vendascontroller@index');
+Route::get('vendas/{vendas}', 'App\Http\Controllers\API\vendascontroller@show');
+Route::post('vendas', 'App\Http\Controllers\API\vendascontroller@store');
+Route::put('vendas/{vendas}', 'App\Http\Controllers\API\vendascontroller@update');
+Route::delete('vendas/{vendas}', 'App\Http\Controllers\API\vendascontroller@destroy');

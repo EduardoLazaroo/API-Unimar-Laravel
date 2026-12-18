@@ -1,17 +1,17 @@
 <?php
 
 namespace App\Http\Controllers\API;
-use App\http\Controllers\Controller;
+
+use App\Http\Controllers\Controller;
 use App\Models\vendas;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\ResourceCollection;
 
 class vendascontroller extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Lista os nomes dos itens vendidos e o valor total das vendas.
      *
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
@@ -22,36 +22,23 @@ class vendascontroller extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
+     * Cadastra uma nova venda.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function store(Request $request)
     {
-        $data = $request->all();
-        $data['created_at'] = date('Y-m-d H:i:s');
-        $data['update_at'] = date('Y-m-d H:i:s');
-        $vendas= new vendas();
-        $vendas->create($data);
-        return response()->json($data);
+        $venda = vendas::create($request->only(['nome', 'valor']));
+
+        return response()->json($venda, 201);
     }
 
     /**
-     * Display the specified resource.
+     * Exibe uma venda específica.
      *
-     * @param  \App\Models\controller  $controller
-     * @return \Illuminate\Http\Response
+     * @param  \App\Models\vendas  $vendas
+     * @return \App\Models\vendas
      */
     public function show(vendas $vendas)
     {
@@ -59,38 +46,29 @@ class vendascontroller extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\controller  $controller
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(controller $controller)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
+     * Atualiza uma venda existente.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\controller  $controller
-     * @return \Illuminate\Http\Response
+     * @param  \App\Models\vendas  $vendas
+     * @return \App\Models\vendas
      */
     public function update(Request $request, vendas $vendas)
     {
-        $vendas->update($request->all()); 
+        $vendas->update($request->only(['nome', 'valor']));
+
         return $vendas;
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Remove uma venda.
      *
-     * @param  \App\Models\controller  $controller
-     * @return \Illuminate\Http\Response
+     * @param  \App\Models\vendas  $vendas
+     * @return \Illuminate\Http\JsonResponse
      */
     public function destroy(vendas $vendas)
     {
         $vendas->delete();
-        return response()->json(null);
+
+        return response()->json(null, 204);
     }
 }
